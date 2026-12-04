@@ -1,13 +1,36 @@
 # Rainfall and Student Performance in Brazil
 
-Replication code for Luiz Guilherme Vieira Kottas's MSc Economics thesis at Vrije Universiteit Amsterdam. The analysis links municipality-level SAEB results to rainfall measured by INMET weather stations. It estimates fixed-effects regressions for the 2011–2023 SAEB rounds across several pre-test windows and the official testing window.
+How is rainfall around test dates associated with student performance in Brazil? This repository contains the R code for my MSc Economics thesis at Vrije Universiteit Amsterdam. I combine municipality-level SAEB results from seven assessment rounds (2011–2023) with rainfall observations from INMET weather stations and estimate fixed-effects models for several pre-test windows and the official testing window.
 
 ## Reproduce the analysis
 
-Run the following commands from the repository root with R and an authenticated Google Cloud project with BigQuery enabled. Set the environment variable `BIGQUERY_BILLING_PROJECT` to your project ID. Use `bigrquery::bq_auth()` from an interactive R session to authorize your Google account before running the downloader. Base dos Dados uses the billing project to run queries, which may incur BigQuery charges.
+Run these steps from the repository root. You will need R and a Google Cloud project with BigQuery enabled.
+
+### 1. Install R packages
 
 ```sh
 Rscript 00_install_packages.R
+```
+
+### 2. Authenticate with BigQuery
+
+Run the following in an interactive R session and complete Google sign-in.
+
+```r
+bigrquery::bq_auth()
+```
+
+Set the billing project ID in the shell where you will run the scripts.
+
+```sh
+export BIGQUERY_BILLING_PROJECT="your-project-id"
+```
+
+In PowerShell, use `$env:BIGQUERY_BILLING_PROJECT = "your-project-id"`. Base dos Dados runs queries against this project, which may incur BigQuery charges.
+
+### 3. Run the pipeline
+
+```sh
 Rscript 01_download_data.R
 Rscript 01b_aggregate_rainfall.R
 Rscript 02_prepare_data.R
@@ -34,3 +57,7 @@ The R scripts were syntax-checked and the rainfall aggregation was tested on sam
 ## Outputs
 
 Prepared analysis datasets are written to `data/processed/`, regression results to `output/results/`, comparison tables to `output/audit/`, and run logs and validation summaries to `output/logs/`.
+
+## License
+
+The R scripts are released under the [MIT License](LICENSE). Third-party data remain subject to their respective source terms.
