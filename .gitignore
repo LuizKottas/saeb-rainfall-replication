@@ -1,0 +1,11 @@
+.Rhistory
+.RData
+.Rproj.user/
+.env
+/data/raw/bd_saeb_municipio_*.csv
+/data/raw/inmet_bdmep_estacoes.csv
+/data/raw/regioes_geograficas_composicao_por_municipios_2017_20180911.xlsx
+/data/raw/inmet_bdmep_monthly_parts/
+/data/raw/inmet_bdmep_monthly_parts_unified_J_A_S.csv
+/data/processed/
+/output/
